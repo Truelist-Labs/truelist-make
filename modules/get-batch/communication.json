@@ -1,0 +1,7 @@
+{
+  "url": "/batches/{{parameters.batchId}}",
+  "method": "GET",
+  "response": {
+    "output": "{{body}}"
+  }
+}

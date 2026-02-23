@@ -1,0 +1,22 @@
+{
+  "url": "{{connection.baseUrl}}/api/v1/account",
+  "method": "GET",
+  "headers": {
+    "Authorization": "Bearer {{connection.apiKey}}",
+    "Accept": "application/json"
+  },
+  "response": {
+    "metadata": {
+      "type": "text",
+      "value": "{{body.name}}"
+    },
+    "error": {
+      "message": "Connection failed ({{statusCode}}): check your API key."
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.Authorization"
+    ]
+  }
+}

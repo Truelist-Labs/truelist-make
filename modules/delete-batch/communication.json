@@ -1,0 +1,10 @@
+{
+  "url": "/batches/{{parameters.batchId}}",
+  "method": "DELETE",
+  "response": {
+    "output": {
+      "success": true,
+      "id": "{{parameters.batchId}}"
+    }
+  }
+}

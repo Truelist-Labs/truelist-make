@@ -1,0 +1,38 @@
+[
+  {
+    "name": "data",
+    "label": "Email Data (JSON)",
+    "type": "text",
+    "required": true,
+    "multiline": true,
+    "help": "A JSON array of single-element arrays, one per email. Example: <code>[[\"alice@example.com\"],[\"bob@example.com\"]]</code>. Use Make's Array aggregator upstream to build this dynamically, or paste a JSON string directly. See README for the enhanced mode that accepts plain comma-separated emails."
+  },
+  {
+    "name": "filename",
+    "label": "Filename",
+    "type": "text",
+    "required": false,
+    "default": "data.csv",
+    "help": "Display name for this batch. Defaults to data.csv."
+  },
+  {
+    "name": "validation_strategy",
+    "label": "Validation Strategy",
+    "type": "select",
+    "required": false,
+    "default": "accurate",
+    "options": [
+      { "label": "Fast", "value": "fast" },
+      { "label": "Accurate (recommended)", "value": "accurate" },
+      { "label": "Enhanced", "value": "enhanced" },
+      { "label": "Thorough", "value": "thorough" }
+    ]
+  },
+  {
+    "name": "webhook_url",
+    "label": "Webhook URL",
+    "type": "url",
+    "required": false,
+    "help": "Optional URL to POST to when this batch completes. Truelist sends <code>{\"batch_id\": \"...\"}.</code>"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "batch_uuid",
+    "label": "Batch ID",
+    "type": "text",
+    "required": false,
+    "help": "Filter by batch UUID. Leave blank to list emails across all batches."
+  },
+  {
+    "name": "email_state",
+    "label": "State",
+    "type": "select",
+    "required": false,
+    "options": [
+      { "label": "Any", "value": "" },
+      { "label": "OK (valid)", "value": "ok" },
+      { "label": "Invalid", "value": "invalid" },
+      { "label": "Risky", "value": "risky" },
+      { "label": "Unknown", "value": "unknown" }
+    ]
+  },
+  {
+    "name": "email_sub_state",
+    "label": "Sub-State",
+    "type": "select",
+    "required": false,
+    "options": [
+      { "label": "Any", "value": "" },
+      { "label": "Email OK", "value": "email_ok" },
+      { "label": "Is Disposable", "value": "is_disposable" },
+      { "label": "Is Role Address", "value": "is_role" },
+      { "label": "Failed MX Check", "value": "failed_mx_check" },
+      { "label": "Failed SMTP Check", "value": "failed_smtp_check" },
+      { "label": "No Mailbox", "value": "failed_no_mailbox" },
+      { "label": "Greylisted", "value": "failed_greylisted" },
+      { "label": "Failed Syntax Check", "value": "failed_syntax_check" }
+    ]
+  },
+  {
+    "name": "email_address",
+    "label": "Email Address Search",
+    "type": "text",
+    "required": false,
+    "help": "Search for a specific email address."
+  }
+]

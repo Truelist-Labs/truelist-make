@@ -1,0 +1,52 @@
+[
+  {
+    "name": "address",
+    "label": "Email Address",
+    "type": "text"
+  },
+  {
+    "name": "email_state",
+    "label": "State",
+    "type": "text"
+  },
+  {
+    "name": "email_sub_state",
+    "label": "Sub-State",
+    "type": "text"
+  },
+  {
+    "name": "domain",
+    "label": "Domain",
+    "type": "text"
+  },
+  {
+    "name": "first_name",
+    "label": "First Name",
+    "type": "text"
+  },
+  {
+    "name": "last_name",
+    "label": "Last Name",
+    "type": "text"
+  },
+  {
+    "name": "canonical",
+    "label": "Canonical Address",
+    "type": "text"
+  },
+  {
+    "name": "mx_record",
+    "label": "MX Record",
+    "type": "text"
+  },
+  {
+    "name": "did_you_mean",
+    "label": "Did You Mean",
+    "type": "text"
+  },
+  {
+    "name": "verified_at",
+    "label": "Verified At",
+    "type": "date"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "batchId",
+    "label": "Batch ID",
+    "type": "text",
+    "required": true,
+    "help": "The UUID of the batch to delete. Deletion is soft — the batch is permanently removed after ~5 days."
+  }
+]

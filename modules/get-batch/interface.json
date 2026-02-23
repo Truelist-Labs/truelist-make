@@ -1,0 +1,111 @@
+[
+  {
+    "name": "id",
+    "label": "Batch ID (UUID)",
+    "type": "text"
+  },
+  {
+    "name": "name",
+    "label": "Batch Name",
+    "type": "text"
+  },
+  {
+    "name": "batch_state",
+    "label": "State",
+    "type": "text"
+  },
+  {
+    "name": "batch_type",
+    "label": "Type",
+    "type": "text"
+  },
+  {
+    "name": "validation_strategy",
+    "label": "Validation Strategy",
+    "type": "text"
+  },
+  {
+    "name": "email_count",
+    "label": "Total Emails",
+    "type": "integer"
+  },
+  {
+    "name": "processed_count",
+    "label": "Processed",
+    "type": "integer"
+  },
+  {
+    "name": "ok_count",
+    "label": "Valid",
+    "type": "integer"
+  },
+  {
+    "name": "ok_for_all_count",
+    "label": "Accept-All",
+    "type": "integer"
+  },
+  {
+    "name": "disposable_count",
+    "label": "Disposable",
+    "type": "integer"
+  },
+  {
+    "name": "role_count",
+    "label": "Role Address",
+    "type": "integer"
+  },
+  {
+    "name": "failed_mx_check_count",
+    "label": "Failed MX",
+    "type": "integer"
+  },
+  {
+    "name": "failed_smtp_check_count",
+    "label": "Failed SMTP",
+    "type": "integer"
+  },
+  {
+    "name": "failed_no_mailbox_count",
+    "label": "No Mailbox",
+    "type": "integer"
+  },
+  {
+    "name": "failed_syntax_check_count",
+    "label": "Failed Syntax",
+    "type": "integer"
+  },
+  {
+    "name": "created_at",
+    "label": "Created At",
+    "type": "date"
+  },
+  {
+    "name": "completed_at",
+    "label": "Completed At",
+    "type": "date"
+  },
+  {
+    "name": "safest_bet_csv_url",
+    "label": "Safest Bet CSV URL",
+    "type": "url",
+    "help": "Pre-signed S3 URL. Download with Make's HTTP module (no auth header). Valid for ~1 hour."
+  },
+  {
+    "name": "highest_reach_csv_url",
+    "label": "Highest Reach CSV URL",
+    "type": "url",
+    "help": "Pre-signed S3 URL. Download with Make's HTTP module (no auth header)."
+  },
+  {
+    "name": "only_invalid_csv_url",
+    "label": "Only Invalid CSV URL",
+    "type": "url",
+    "help": "Pre-signed S3 URL. Download with Make's HTTP module (no auth header)."
+  },
+  {
+    "name": "annotated_csv_url",
+    "label": "Annotated CSV URL",
+    "type": "url",
+    "help": "Pre-signed S3 URL. Download with Make's HTTP module (no auth header)."
+  }
+]

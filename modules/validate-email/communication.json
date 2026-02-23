@@ -1,0 +1,10 @@
+{
+  "url": "/verify_inline",
+  "method": "POST",
+  "body": {
+    "email": "{{parameters.email}}"
+  },
+  "response": {
+    "output": "{{first(body.emails)}}"
+  }
+}

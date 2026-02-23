@@ -1,0 +1,54 @@
+[
+  {
+    "name": "address",
+    "label": "Email Address",
+    "type": "text"
+  },
+  {
+    "name": "email_state",
+    "label": "State",
+    "type": "text",
+    "help": "ok, invalid, risky, or unknown"
+  },
+  {
+    "name": "email_sub_state",
+    "label": "Sub-State",
+    "type": "text",
+    "help": "e.g. email_ok, is_disposable, failed_mx_check, failed_smtp_check, failed_no_mailbox, failed_syntax_check"
+  },
+  {
+    "name": "domain",
+    "label": "Domain",
+    "type": "text"
+  },
+  {
+    "name": "canonical",
+    "label": "Canonical Address",
+    "type": "text"
+  },
+  {
+    "name": "mx_record",
+    "label": "MX Record",
+    "type": "text"
+  },
+  {
+    "name": "did_you_mean",
+    "label": "Did You Mean",
+    "type": "text"
+  },
+  {
+    "name": "first_name",
+    "label": "First Name",
+    "type": "text"
+  },
+  {
+    "name": "last_name",
+    "label": "Last Name",
+    "type": "text"
+  },
+  {
+    "name": "verified_at",
+    "label": "Verified At",
+    "type": "date"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "url": "/email_addresses",
+  "method": "GET",
+  "qs": {
+    "email_state": "{{ifempty(parameters.email_state, '')}}",
+    "email_sub_state": "{{ifempty(parameters.email_sub_state, '')}}",
+    "email_address": "{{ifempty(parameters.email_address, '')}}",
+    "batch_uuid": "{{ifempty(parameters.batch_uuid, '')}}",
+    "per_page": 100,
+    "page": 1
+  },
+  "response": {
+    "iterate": "{{body.email_addresses}}",
+    "output": "{{item}}"
+  },
+  "pagination": {
+    "qs": {
+      "page": "{{pagination.page}}"
+    },
+    "condition": "{{length(body.email_addresses) >= 100}}"
+  }
+}

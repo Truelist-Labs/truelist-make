@@ -1,0 +1,22 @@
+[
+  {
+    "name": "emailCount",
+    "label": "Email Count",
+    "type": "integer"
+  },
+  {
+    "name": "duplicateCount",
+    "label": "Duplicate Count",
+    "type": "integer"
+  },
+  {
+    "name": "timeEstimateInSeconds",
+    "label": "Estimated Processing Time (seconds)",
+    "type": "integer"
+  },
+  {
+    "name": "name",
+    "label": "Batch Name",
+    "type": "text"
+  }
+]

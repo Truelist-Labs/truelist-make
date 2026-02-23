@@ -1,0 +1,10 @@
+{
+  "name": "Truelist",
+  "label": "Truelist",
+  "description": "Validate email lists and single emails using Truelist's bulk verification service.",
+  "version": "1",
+  "theme": "#5D5FEF",
+  "language": "en",
+  "countries": [],
+  "private": false
+}

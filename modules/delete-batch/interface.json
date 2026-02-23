@@ -1,0 +1,12 @@
+[
+  {
+    "name": "success",
+    "label": "Success",
+    "type": "boolean"
+  },
+  {
+    "name": "id",
+    "label": "Deleted Batch ID",
+    "type": "text"
+  }
+]

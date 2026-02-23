@@ -1,0 +1,10 @@
+[
+  {
+    "name": "data",
+    "label": "Email Data (JSON)",
+    "type": "text",
+    "required": true,
+    "multiline": true,
+    "help": "A JSON array of single-element arrays. Example: <code>[[\"alice@example.com\"],[\"bob@example.com\"]]</code>. Same format as Create Batch."
+  }
+]

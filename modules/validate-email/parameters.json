@@ -1,0 +1,9 @@
+[
+  {
+    "name": "email",
+    "label": "Email Address",
+    "type": "text",
+    "required": true,
+    "help": "The email address to validate."
+  }
+]

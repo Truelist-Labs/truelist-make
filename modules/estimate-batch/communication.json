@@ -1,0 +1,15 @@
+{
+  "url": "/batches/estimate",
+  "method": "POST",
+  "body": {
+    "data": "{{parameters.data}}"
+  },
+  "response": {
+    "output": {
+      "emailCount": "{{body.emailCount}}",
+      "duplicateCount": "{{body.duplicateCount}}",
+      "timeEstimateInSeconds": "{{body.timeEstimateInSeconds}}",
+      "name": "{{body.name}}"
+    }
+  }
+}

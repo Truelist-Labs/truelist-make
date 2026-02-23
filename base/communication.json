@@ -1,0 +1,23 @@
+{
+  "baseUrl": "{{connection.baseUrl}}/api/v1",
+  "headers": {
+    "Authorization": "Bearer {{connection.apiKey}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.Authorization"
+    ]
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{ifempty(body.error, body.message, 'Unexpected error')}}",
+      "type": {
+        "401": "ConnectionError",
+        "402": "ConnectionError",
+        "429": "RateLimitError"
+      }
+    }
+  }
+}

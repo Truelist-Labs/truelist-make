@@ -1,0 +1,13 @@
+{
+  "url": "/batches",
+  "method": "POST",
+  "body": {
+    "data": "{{parameters.data}}",
+    "filename": "{{ifempty(parameters.filename, `data.csv`)}}",
+    "validation_strategy": "{{parameters.validation_strategy}}",
+    "webhook_url": "{{parameters.webhook_url}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

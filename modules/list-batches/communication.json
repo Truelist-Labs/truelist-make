@@ -1,0 +1,8 @@
+{
+  "url": "/batches",
+  "method": "GET",
+  "response": {
+    "iterate": "{{body.batches}}",
+    "output": "{{item}}"
+  }
+}
