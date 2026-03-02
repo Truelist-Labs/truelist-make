@@ -1,5 +1,6 @@
 # Truelist Make.com App
 
+[![Free tier](https://img.shields.io/badge/free_plan-100_validations-4A7C59?style=flat-square)](https://truelist.io/pricing)
 A Make.com custom app for [Truelist](https://truelist.io) email verification. Validate single emails and manage bulk validation batches directly from your Make.com scenarios.
 
 ## Modules
@@ -14,6 +15,10 @@ A Make.com custom app for [Truelist](https://truelist.io) email verification. Va
 | **Delete Batch** | Action | Soft-deletes a batch |
 | **Estimate Batch** | Action | Returns estimated processing time and credit cost |
 | **List Email Addresses** | Search | Queries validated emails with optional filters |
+
+> **Start free** — 100 validations + 10 enhanced credits, no credit card required.
+> [Get your API key →](https://app.truelist.io/signup?utm_source=github&utm_medium=readme&utm_campaign=free-plan&utm_content=truelist-make)
+> Test your workflow with the free plan's 100 validations.
 
 ## Installation
 
@@ -116,3 +121,7 @@ If real-time triggering matters, set `webhook_url` in **Create Batch** to receiv
 | `accurate` | Balanced | SMTP + MX + syntax |
 | `enhanced` | Slower | Adds browser-based verification |
 | `thorough` | Slowest | Full verification suite |
+
+## Getting Started
+
+Sign up for a [free Truelist account](https://app.truelist.io/signup?utm_source=github&utm_medium=readme&utm_campaign=free-plan&utm_content=truelist-make) to get your API key. The free plan includes 100 validations and 10 enhanced credits — no credit card required.
