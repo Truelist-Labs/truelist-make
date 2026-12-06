@@ -3,18 +3,22 @@
 [![Free tier](https://img.shields.io/badge/free_plan-100_validations-4A7C59?style=flat-square)](https://truelist.io/pricing)
 A Make.com custom app for [Truelist](https://truelist.io) email verification. Validate single emails and manage bulk validation batches directly from your Make.com scenarios.
 
+This branch contains source changes for verification review, including a work-email finder and a universal API module. They have not been uploaded or tested in Make. The shared custom app below is separate from a verified catalog listing. See the [review packet and runtime test plan](docs/make-review.md).
+
 ## Modules
 
 | Module | Type | Description |
 |---|---|---|
 | **Watch Completed Batches** | Polling Trigger | Fires when a batch finishes processing |
-| **Validate Email** | Action | Validates a single email address |
-| **Create Batch** | Action | Submits a list of emails for bulk validation |
-| **Get Batch** | Search | Retrieves a batch by ID (including download URLs) |
+| **Validate an Email** | Action | Validates a single email address |
+| **Find a Work Email** | Action | Finds a work email from a name and company domain; requires a paid v7 plan and Enhanced credits |
+| **Create a Batch** | Action | Submits a list of emails for bulk validation |
+| **Get a Batch** | Action | Retrieves a batch by ID (including download URLs) |
 | **List Batches** | Search | Lists all batches for the account |
-| **Delete Batch** | Action | Soft-deletes a batch |
-| **Estimate Batch** | Action | Returns estimated processing time and credit cost |
+| **Delete a Batch** | Action | Soft-deletes a batch |
+| **Estimate a Batch** | Action | Returns estimated processing time |
 | **List Email Addresses** | Search | Queries validated emails with optional filters |
+| **Make an API Call** | Universal | Calls the Truelist API using the connected account |
 
 > **Start free** — 100 validations + 10 enhanced credits, no credit card required.
 > [Get your API key →](https://app.truelist.io/signup?utm_source=github&utm_medium=readme&utm_campaign=free-plan&utm_content=truelist-make)
@@ -22,16 +26,20 @@ A Make.com custom app for [Truelist](https://truelist.io) email verification. Va
 
 ## Installation
 
-**Install via link (recommended):**
+**Existing shared custom app:**
 [https://www.make.com/en/hq/app-invitation/46a171224d2c20bfcb93281dac151c2e](https://www.make.com/en/hq/app-invitation/46a171224d2c20bfcb93281dac151c2e)
 
-Click the link, accept the invitation, then create a connection using your Truelist API key.
+Click the link, accept the invitation, then create a connection using your Truelist API key. This invitation does not confirm that the app is verified or that it contains the source changes on this branch.
 
-**Manual import (for development):**
-1. In Make.com, go to **Apps** → **Create a new app** → **Import from file**
-2. Import the files from this directory
-3. Create a **connection** using your Truelist API key (find it at **Settings → API Keys** in [app.truelist.io](https://app.truelist.io))
-4. The credential test calls `GET /api/v1/account` — your account name appears as the connection label
+**Source review and development:**
+1. Run `npm ci --ignore-scripts`, `npm run lint` and `npm run package`.
+2. Review the source ZIP and checksum manifest in `dist/`. The ZIP is a review bundle, not a one-click Make import file.
+3. Follow the [private staging and runtime QA plan](docs/make-review.md#private-staging-and-runtime-qa). Confirm the owning Make account and exact app identifiers before uploading.
+4. A connection requires a Truelist API key from **Settings → API Keys** in [app.truelist.io](https://app.truelist.io). Its read-only check calls `GET /api/v1/account` and uses the account name as the connection label.
+
+Local checks do not execute IML, Make scenarios or Truelist requests.
+
+The finder requires 25 available Enhanced credits. `verified` and `no_match` each cost 25; `catch_all`, `no_mx` and invalid input are free.
 
 ## Downloading CSV Results
 
@@ -60,13 +68,7 @@ The Truelist API expects emails as a JSON string of single-element arrays:
 
 ### Default mode (works out of the box)
 
-Paste or map a JSON string directly into the **Email Data (JSON)** field. You can build this
-dynamically by using Make's **Array aggregator** module upstream:
-
-1. Use any module that returns email addresses one by one
-2. Add an **Array aggregator** → set **Source module** to that module, **Target structure** to `text`
-3. Wrap each item: in the aggregator's value field enter `["{{item}}"]`
-4. The aggregator output is `[["alice@..."],["bob@..."]]` — map it directly into Create Batch
+Paste or map a JSON string into the **Email Data (JSON)** field. For a dynamic list, build the array upstream and serialize it as JSON before mapping it to this text field. An Array aggregator returns a native array; it does not directly produce a JSON string. Use JSON serialization to escape mapped values correctly.
 
 ### Enhanced mode (requires Make.com support)
 
@@ -83,22 +85,16 @@ Once enabled, swap the `data` parameter for a plain-text `emails` textarea in th
 
 ## Watch Completed Batches — Known Limitations
 
-The polling trigger works by fetching **all** batches from `GET /api/v1/batches` and
-filtering client-side for completed ones. Two limitations to be aware of:
+The polling trigger fetches batches from `GET /api/v1/batches` and filters completed ones. The API does not support pagination on that endpoint. The updated trigger depends on the API exposing its stored completion timestamps; confirm that addition is deployed before release.
 
-- **300-item cap per poll cycle.** If more than 300 batches complete between poll runs, the
-  oldest beyond the cap will be missed. Mitigate by setting the polling interval to ≥5 minutes.
-  Accounts with very high batch volume should use the **List Batches** search module manually.
-
-- **Pagination overhead.** The trigger pages through all batches (100 per page) until it finds
-  none newer than the last seen epoch. For accounts with many batches, polling may be slow.
+Its result limit is configurable. Make also imposes trigger and record limits. Before release, test repeated polls, batches that complete out of creation order and more new completions than the configured limit. High-volume accounts should use completion webhooks rather than rely on an untested polling limit.
 
 If real-time triggering matters, set `webhook_url` in **Create Batch** to receive an immediate
-`POST {"batch_id": "..."}` when each batch finishes — then use an HTTP trigger in Make to receive it.
+`POST {"batch_id": "..."}` when each batch finishes — then use **Webhooks → Custom webhook** in Make to receive it.
 
 ## Validation States
 
-**`email_state`** values: `ok`, `invalid`, `risky`, `unknown`
+**`email_state`** values: `ok`, `email_invalid`, `risky`, `unknown`. Only `ok` confirms deliverability; preserve risky and unknown outcomes in downstream decisions.
 
 **`email_sub_state`** values:
 
