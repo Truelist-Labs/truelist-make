@@ -1,11 +1,14 @@
 {
-  "url": "{{connection.baseUrl}}/api/v1/account",
+  "url": "https://api.truelist.io/api/v1/account",
+  "followRedirects": false,
+  "followAllRedirects": false,
   "method": "GET",
   "headers": {
-    "Authorization": "Bearer {{connection.apiKey}}",
+    "Authorization": "Bearer {{parameters.apiKey}}",
     "Accept": "application/json"
   },
   "response": {
+    "valid": "{{statusCode >= 200 && statusCode < 300}}",
     "metadata": {
       "type": "text",
       "value": "{{body.name}}"
@@ -16,7 +19,8 @@
   },
   "log": {
     "sanitize": [
-      "request.headers.Authorization"
+      "request.headers.authorization",
+      "response.body.users"
     ]
   }
 }

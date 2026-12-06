@@ -14,7 +14,7 @@
     "options": [
       { "label": "Any", "value": "" },
       { "label": "OK (valid)", "value": "ok" },
-      { "label": "Invalid", "value": "invalid" },
+      { "label": "Invalid", "value": "email_invalid" },
       { "label": "Risky", "value": "risky" },
       { "label": "Unknown", "value": "unknown" }
     ]
@@ -42,5 +42,13 @@
     "type": "text",
     "required": false,
     "help": "Search for a specific email address."
+  },
+  {
+    "name": "limit",
+    "label": "Limit",
+    "type": "uinteger",
+    "required": true,
+    "default": 100,
+    "help": "Maximum email addresses to return per execution."
   }
 ]

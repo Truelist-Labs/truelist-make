@@ -8,7 +8,7 @@
     "name": "email_state",
     "label": "State",
     "type": "text",
-    "help": "ok, invalid, risky, or unknown"
+    "help": "ok, email_invalid, risky, or unknown. Unknown and risky results are not confirmed deliverable."
   },
   {
     "name": "email_sub_state",

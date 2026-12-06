@@ -2,6 +2,7 @@
   "url": "/batches",
   "method": "GET",
   "response": {
+    "limit": "{{parameters.limit}}",
     "iterate": "{{body.batches}}",
     "output": "{{item}}"
   }
