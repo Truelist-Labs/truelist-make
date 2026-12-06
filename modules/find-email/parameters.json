@@ -1,0 +1,21 @@
+[
+  {
+    "name": "first_name",
+    "label": "First Name",
+    "type": "text",
+    "required": true
+  },
+  {
+    "name": "last_name",
+    "label": "Last Name",
+    "type": "text",
+    "required": true
+  },
+  {
+    "name": "domain",
+    "label": "Company Domain",
+    "type": "text",
+    "required": true,
+    "help": "Company domain only, for example example.com. Requires a paid v7 plan and at least 25 Enhanced credits. A verified result or no match costs 25 Enhanced credits; other outcomes are free."
+  }
+]

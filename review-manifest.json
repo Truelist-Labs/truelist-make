@@ -1,0 +1,17 @@
+{
+  "label": "Truelist",
+  "status": "local-source-review",
+  "connection": "truelist",
+  "modules": [
+    { "name": "watch-completed-batches", "label": "Watch Completed Batches", "kind": "trigger", "description": "Triggers when a batch finishes processing." },
+    { "name": "validate-email", "label": "Validate an Email", "kind": "action", "description": "Validates a single email address." },
+    { "name": "find-email", "label": "Find a Work Email", "kind": "action", "description": "Finds a verified work email using a name and company domain." },
+    { "name": "create-batch", "label": "Create a Batch", "kind": "action", "description": "Creates a bulk email validation batch." },
+    { "name": "get-batch", "label": "Get a Batch", "kind": "action", "description": "Retrieves a batch and its available download URLs." },
+    { "name": "list-batches", "label": "List Batches", "kind": "search", "description": "Returns batches from the connected account." },
+    { "name": "delete-batch", "label": "Delete a Batch", "kind": "action", "description": "Deletes a batch from the connected account." },
+    { "name": "estimate-batch", "label": "Estimate a Batch", "kind": "action", "description": "Estimates processing time for a batch." },
+    { "name": "list-emails", "label": "List Email Addresses", "kind": "search", "description": "Returns validated emails matching the selected filters." },
+    { "name": "make-api-call", "label": "Make an API Call", "kind": "universal", "description": "Performs an arbitrary authorized API call." }
+  ]
+}

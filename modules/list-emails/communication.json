@@ -10,6 +10,7 @@
     "page": 1
   },
   "response": {
+    "limit": "{{parameters.limit}}",
     "iterate": "{{body.email_addresses}}",
     "output": "{{item}}"
   },

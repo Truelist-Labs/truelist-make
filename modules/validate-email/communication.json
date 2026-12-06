@@ -1,10 +1,15 @@
 {
   "url": "/verify_inline",
   "method": "POST",
-  "body": {
+  "body": {},
+  "qs": {
     "email": "{{parameters.email}}"
   },
   "response": {
+    "valid": {
+      "condition": "{{statusCode >= 200 && statusCode < 300 && length(body.emails) == 1 && first(body.emails).address != null && first(body.emails).email_state != null}}",
+      "message": "Truelist did not return one email validation result. No validation decision was emitted."
+    },
     "output": "{{first(body.emails)}}"
   }
 }

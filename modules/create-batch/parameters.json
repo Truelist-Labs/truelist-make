@@ -5,7 +5,7 @@
     "type": "text",
     "required": true,
     "multiline": true,
-    "help": "A JSON array of single-element arrays, one per email. Example: <code>[[\"alice@example.com\"],[\"bob@example.com\"]]</code>. Use Make's Array aggregator upstream to build this dynamically, or paste a JSON string directly. See README for the enhanced mode that accepts plain comma-separated emails."
+    "help": "A JSON string containing single-element arrays, one per email. Example: <code>[[\"alice@example.com\"],[\"bob@example.com\"]]</code>. Serialize upstream arrays as JSON before mapping them, or paste a JSON string directly. See README for the enhanced mode that accepts plain comma-separated emails."
   },
   {
     "name": "filename",

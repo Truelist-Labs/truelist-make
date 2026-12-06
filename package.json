@@ -1,0 +1,17 @@
+{
+  "name": "truelist-make-source",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc",
+    "lint": "npm run build && node .build/lint.js",
+    "package": "npm run lint && node .build/package.js"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3"
+  }
+}
