@@ -1,0 +1,16 @@
+{
+  "url": "/email_finder",
+  "method": "POST",
+  "body": {
+    "first_name": "{{parameters.first_name}}",
+    "last_name": "{{parameters.last_name}}",
+    "domain": "{{parameters.domain}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{statusCode >= 200 && statusCode < 300 && body.status != null && body.credits_charged != null}}",
+      "message": "Truelist did not return a finder outcome. No email match was emitted."
+    },
+    "output": "{{body}}"
+  }
+}

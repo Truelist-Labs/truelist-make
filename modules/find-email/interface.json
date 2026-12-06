@@ -1,0 +1,36 @@
+[
+  { "name": "status", "label": "Status", "type": "text", "help": "Finder outcome, including verified, no_match, catch_all or no_mx. Only verified confirms a match." },
+  { "name": "domain", "label": "Domain", "type": "text" },
+  { "name": "mx_record", "label": "MX Record", "type": "text" },
+  { "name": "catch_all", "label": "Catch-all", "type": "boolean" },
+  { "name": "credits_charged", "label": "Enhanced Credits Charged", "type": "integer" },
+  { "name": "checks_used", "label": "Checks Used", "type": "integer" },
+  { "name": "checks_cap", "label": "Checks Cap", "type": "integer" },
+  { "name": "most_common_pattern", "label": "Most Common Pattern", "type": "text" },
+  { "name": "available_enhanced_credits", "label": "Available Enhanced Credits", "type": "integer" },
+  {
+    "name": "best_match", "label": "Best Match", "type": "collection",
+    "spec": [
+      { "name": "key", "label": "Pattern Key", "type": "text" },
+      { "name": "email", "label": "Email", "type": "text" },
+      { "name": "name_variant", "label": "Name Variant", "type": "text" },
+      { "name": "email_state", "label": "State", "type": "text" },
+      { "name": "email_sub_state", "label": "Sub-State", "type": "text" },
+      { "name": "verified_at", "label": "Verified At (ISO 8601)", "type": "text" }
+    ]
+  },
+  {
+    "name": "patterns", "label": "Checked Patterns", "type": "array",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "key", "label": "Pattern Key", "type": "text" },
+        { "name": "email", "label": "Email", "type": "text" },
+        { "name": "name_variant", "label": "Name Variant", "type": "text" },
+        { "name": "email_state", "label": "State", "type": "text" },
+        { "name": "email_sub_state", "label": "Sub-State", "type": "text" },
+        { "name": "verified_at", "label": "Verified At (ISO 8601)", "type": "text" }
+      ]
+    }
+  }
+]
