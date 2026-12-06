@@ -1,5 +1,7 @@
 {
-  "baseUrl": "{{connection.baseUrl}}/api/v1",
+  "baseUrl": "https://api.truelist.io/api/v1",
+  "followRedirects": false,
+  "followAllRedirects": false,
   "headers": {
     "Authorization": "Bearer {{connection.apiKey}}",
     "Content-Type": "application/json",
@@ -7,16 +9,28 @@
   },
   "log": {
     "sanitize": [
-      "request.headers.Authorization"
+      "request.headers.authorization",
+      "request.qs",
+      "request.body"
     ]
   },
   "response": {
+    "valid": "{{statusCode >= 200 && statusCode < 300}}",
     "error": {
-      "message": "[{{statusCode}}] {{ifempty(body.error, body.message, 'Unexpected error')}}",
-      "type": {
-        "401": "ConnectionError",
-        "402": "ConnectionError",
-        "429": "RateLimitError"
+      "message": "Truelist request failed (HTTP {{statusCode}}). Check the API documentation before retrying.",
+      "401": {
+        "type": "ConnectionError",
+        "message": "Truelist rejected the API key. Reconnect with a valid key."
+      },
+      "402": {
+        "message": "Truelist requires more credits. Check your account before retrying."
+      },
+      "403": {
+        "message": "This Truelist account or plan cannot perform the request. Check your plan and permissions."
+      },
+      "429": {
+        "type": "RateLimitError",
+        "message": "Truelist rate limit reached. Wait before running the module again."
       }
     }
   }

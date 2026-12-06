@@ -1,26 +1,18 @@
 {
   "url": "/batches",
   "method": "GET",
-  "qs": {
-    "per_page": 100,
-    "page": 1
-  },
   "response": {
-    "iterate": "{{body.batches}}",
-    "condition": "{{item.batch_state == `completed` && item.completed_at != null}}",
+    "iterate": {
+      "container": "{{body.batches}}",
+      "condition": "{{item.batch_state == `completed` && item.completed_at != null}}"
+    },
     "output": "{{item}}",
     "trigger": {
       "id": "{{item.id}}",
       "date": "{{parseDate(item.completed_at, `YYYY-MM-DDTHH:mm:ss.SSSZ`)}}",
       "type": "date",
-      "order": "desc"
+      "order": "unordered"
     },
-    "limit": 300
-  },
-  "pagination": {
-    "qs": {
-      "page": "{{pagination.page}}"
-    },
-    "condition": "{{length(body.batches) >= 100}}"
+    "limit": "{{parameters.limit}}"
   }
 }
