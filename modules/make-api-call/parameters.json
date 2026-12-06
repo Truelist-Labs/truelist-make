@@ -1,0 +1,27 @@
+[
+  {
+    "name": "url", "label": "URL", "type": "text", "required": true,
+    "help": "Path relative to https://api.truelist.io, for example /api/v1/account. Authentication is included. Some API calls change account data or spend credits."
+  },
+  {
+    "name": "method", "label": "Method", "type": "select", "required": true, "default": "GET",
+    "options": [
+      { "label": "GET", "value": "GET" },
+      { "label": "POST", "value": "POST" },
+      { "label": "PUT", "value": "PUT" },
+      { "label": "PATCH", "value": "PATCH" },
+      { "label": "DELETE", "value": "DELETE" }
+    ]
+  },
+  {
+    "name": "qs", "label": "Query String", "type": "array",
+    "spec": [
+      { "name": "key", "label": "Key", "type": "text", "required": true },
+      { "name": "value", "label": "Value", "type": "text" }
+    ]
+  },
+  {
+    "name": "body", "label": "Body", "type": "text", "multiline": true,
+    "help": "JSON request body, when required. Use Make's JSON > Create JSON module to escape mapped values correctly."
+  }
+]

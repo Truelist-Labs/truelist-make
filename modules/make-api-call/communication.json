@@ -1,0 +1,16 @@
+{
+  "url": "https://api.truelist.io/{{parameters.url}}",
+  "method": "{{parameters.method}}",
+  "qs": {
+    "{{...}}": "{{toCollection(parameters.qs, 'key', 'value')}}"
+  },
+  "type": "text",
+  "body": "{{parameters.body}}",
+  "response": {
+    "output": {
+      "body": "{{body}}",
+      "headers": "{{headers}}",
+      "statusCode": "{{statusCode}}"
+    }
+  }
+}
