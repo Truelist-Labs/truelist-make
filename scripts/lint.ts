@@ -3,6 +3,10 @@ import { join } from 'node:path';
 import { Ajv } from 'ajv';
 
 const ajv = new Ajv({ allErrors: true, strict: false, unicodeRegExp: false });
+const review = JSON.parse(readFileSync('review-manifest.json', 'utf8')) as { modules: { name: string }[] };
+if (JSON.stringify(review.modules.map(({ name }) => name).sort()) !== JSON.stringify(readdirSync('modules').sort())) {
+  throw new Error('The review manifest must list every module exactly once.');
+}
 for (const name of readdirSync('schemas').filter((file) => file.endsWith('.json'))) {
   ajv.addSchema(JSON.parse(readFileSync(join('schemas', name), 'utf8')), name);
 }
